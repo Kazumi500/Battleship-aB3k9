@@ -1,0 +1,560 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>MIDNIGHT WATCH</title><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/><style>:root {
+      --abyss: #0A0A0F;
+      --phosphor: #FFAA33;
+      --phosphor-dim: #CC8822;
+      --water: #2A6B6B;
+      --hit: #E84040;
+      --label: #6B7B8B;
+      --panel: #111118;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--abyss);
+      color: var(--label);
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,0,0,0.12) 2px,
+        rgba(0,0,0,0.12) 4px
+      );
+    }
+
+    .crt-vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%);
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.985; }
+    }
+    body { animation: flicker 4s ease-in-out infinite; }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: linear-gradient(180deg, #0E0E14 0%, var(--abyss) 100%);
+      border-bottom: 1px solid rgba(255,170,51,0.15);
+    }
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header .material-symbols-outlined {
+      color: var(--phosphor);
+      font-size: 28px;
+      filter: drop-shadow(0 0 6px rgba(255,170,51,0.4));
+    }
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--phosphor);
+      text-shadow: 0 0 12px rgba(255,170,51,0.3);
+      margin: 0;
+    }
+    header .status-badge {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--phosphor);
+      opacity: 0.7;
+    }
+    main {
+      padding-top: 80px;
+      padding-bottom: 48px;
+      min-height: 100vh;
+      position: relative;
+      z-index: 10;
+    }
+    #app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .phase-header {
+      margin-bottom: 28px;
+    }
+    .phase-header h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #E8E4D8;
+      margin: 0 0 10px 0;
+    }
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,170,51,0.04);
+      border-left: 3px solid var(--phosphor);
+      padding: 8px 14px;
+    }
+    .status-bar .label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--phosphor);
+    }
+    .status-bar .value {
+      font-size: 11px;
+      color: #E8E4D8;
+    }
+
+    #boards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      #boards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .board-wrap {
+      background: var(--panel);
+      border: 1px solid rgba(255,170,51,0.1);
+      border-radius: 4px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 0 60px rgba(42,107,107,0.06),
+        inset 0 0 120px rgba(255,170,51,0.02);
+    }
+    .board-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.3);
+    }
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 10;
+    }
+    .board-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--phosphor);
+      text-shadow: 0 0 8px rgba(255,170,51,0.2);
+    }
+    .board-meta {
+      font-size: 9px;
+      color: var(--label);
+      opacity: 0.6;
+    }
+
+    .grid-outer {
+      position: relative;
+      z-index: 10;
+      padding-left: 24px;
+      padding-top: 24px;
+    }
+    .grid-col-labels {
+      position: absolute;
+      top: 6px;
+      left: 24px;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+    }
+    .grid-col-labels span,
+    .grid-row-labels span {
+      font-size: 9px;
+      color: var(--label);
+      opacity: 0.5;
+    }
+    .grid-row-labels {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+    }
+
+    .grid-square {
+      position: relative;
+      width: 100%;
+      padding-bottom: 100%;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+    }
+
+    .radar-sweep-board {
+      position: absolute;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        rgba(42,107,107,0.06) 8%,
+        rgba(255,170,51,0.03) 16%,
+        transparent 24%
+      );
+      animation: sweep 8s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+
+    .grid-cell {
+      border: 1px solid rgba(42,107,107,0.15);
+      transition: all 0.15s;
+      cursor: crosshair;
+      position: relative;
+    }
+    .grid-cell:hover {
+      box-shadow: inset 0 0 12px rgba(255,170,51,0.2);
+      border-color: var(--phosphor);
+    }
+    .grid-cell.ship-part {
+      background: var(--phosphor);
+      box-shadow: 0 0 8px rgba(255,170,51,0.5);
+      border-color: var(--phosphor);
+    }
+    .grid-cell.hit {
+      background: var(--hit);
+      box-shadow: 0 0 12px rgba(232,64,64,0.5);
+      border-color: var(--hit);
+    }
+    .grid-cell.hit::after {
+      content: '\2715';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 13px/1 'JetBrains Mono', monospace;
+      color: #fff;
+    }
+    .grid-cell.miss {
+      background: rgba(42,107,107,0.06);
+      border-color: rgba(42,107,107,0.1);
+    }
+    .grid-cell.miss::after {
+      content: '\2022';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 16px/1 'JetBrains Mono', monospace;
+      color: var(--water);
+      opacity: 0.5;
+    }
+
+    .grid-cell.preview-valid {
+      background: rgba(255,170,51,0.15) !important;
+      border-color: var(--phosphor) !important;
+      animation: pulse-valid 0.6s ease-in-out infinite alternate;
+    }
+    .grid-cell.preview-invalid {
+      background: rgba(232,64,64,0.15) !important;
+      border-color: var(--hit) !important;
+      animation: pulse-invalid 0.3s ease-in-out infinite alternate;
+    }
+    @keyframes pulse-valid {
+      from { box-shadow: inset 0 0 4px rgba(255,170,51,0.15); }
+      to   { box-shadow: inset 0 0 16px rgba(255,170,51,0.4); }
+    }
+    @keyframes pulse-invalid {
+      from { box-shadow: inset 0 0 4px rgba(232,64,64,0.15); }
+      to   { box-shadow: inset 0 0 12px rgba(232,64,64,0.4); }
+    }
+
+    .grid-cell.placed-flash {
+      animation: flash-placed 0.35s ease-out;
+    }
+    @keyframes flash-placed {
+      0%   { box-shadow: 0 0 0 0 rgba(255,170,51,0.6); }
+      100% { box-shadow: 0 0 20px 20px rgba(255,170,51,0); }
+    }
+
+    .ship-drag {
+      cursor: grab;
+      user-select: none;
+      transition: opacity 0.12s, transform 0.12s;
+    }
+    .ship-drag:active { cursor: grabbing; }
+    .ship-drag.dragging { opacity: 0.35; transform: scale(0.95); }
+    .ship-drag.placed { opacity: 0.18; pointer-events: none; }
+
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      display: flex;
+      gap: 2px;
+      opacity: 0.75;
+      transform: translate(-50%, -50%);
+    }
+    .drag-ghost div {
+      width: 28px;
+      height: 28px;
+      background: var(--phosphor);
+      box-shadow: 0 0 10px rgba(255,170,51,0.6);
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 2px;
+      background: var(--phosphor);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .fleet-panel {
+      background: var(--panel);
+      border: 1px solid rgba(255,170,51,0.1);
+      border-radius: 4px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(255,170,51,0.02);
+    }
+    .fleet-panel h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--phosphor);
+      margin: 0 0 14px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,170,51,0.1);
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .btn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding: 10px 24px;
+      border: 1px solid var(--label);
+      background: transparent;
+      color: var(--label);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: rgba(255,170,51,0.06);
+      border-color: var(--phosphor-dim);
+      color: var(--phosphor-dim);
+    }
+    .btn-primary {
+      background: var(--phosphor);
+      border-color: var(--phosphor);
+      color: var(--abyss);
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: var(--phosphor-dim);
+      border-color: var(--phosphor-dim);
+      color: var(--abyss);
+    }
+
+    .mode-btns {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 48px;
+    }
+    .mode-btn {
+      padding: 36px 40px;
+      background: var(--panel);
+      border: 1px solid rgba(255,170,51,0.12);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn:hover {
+      background: rgba(255,170,51,0.06);
+      border-color: var(--phosphor);
+      box-shadow: 0 0 20px rgba(255,170,51,0.08);
+    }
+    .mode-btn .material-symbols-outlined {
+      display: block;
+      font-size: 36px;
+      color: var(--phosphor);
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 6px rgba(255,170,51,0.3));
+    }
+    .mode-btn .mode-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--phosphor);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .mode-btn .mode-sub {
+      font-size: 9px;
+      color: var(--label);
+      letter-spacing: 0.06em;
+    }
+
+    #passOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(6,6,10,0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #passOverlay .overlay-icon {
+      font-size: 64px;
+      color: var(--phosphor);
+      margin-bottom: 24px;
+      filter: drop-shadow(0 0 16px rgba(255,170,51,0.35));
+    }
+    #passOverlay h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: var(--phosphor);
+      text-shadow: 0 0 16px rgba(255,170,51,0.25);
+      margin: 0 0 12px 0;
+    }
+    #passOverlay p {
+      font-size: 13px;
+      color: var(--label);
+      margin: 0 0 32px 0;
+    }
+    #passReadyBtn {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 14px 48px;
+      background: var(--phosphor);
+      border: none;
+      color: var(--abyss);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    #passReadyBtn:hover {
+      background: var(--phosphor-dim);
+      transform: scale(0.97);
+      box-shadow: 0 0 24px rgba(255,170,51,0.3);
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 13px; }
+      .phase-header h2 { font-size: 18px; }
+      .mode-btns { flex-direction: column; align-items: center; }
+      .mode-btn { width: 100%; max-width: 280px; }
+      .controls-row { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 240px; }
+    }
+
+    .hidden { display: none !important; }
+
+    @media (min-width: 1024px) {
+      #boards > .fleet-panel { grid-column: 2; }
+      #boards > .controls-row { grid-column: 1 / -1; }
+    }
+
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(6,6,10,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .game-modal-inner {
+      text-align: center;
+      padding: 48px 56px;
+      background: var(--panel);
+      border: 1px solid rgba(255,170,51,0.12);
+      box-shadow: 0 0 80px rgba(0,0,0,0.6);
+      max-width: 420px;
+      width: 90%;
+    }
+    .game-modal-inner .modal-icon {
+      font-size: 56px;
+      margin-bottom: 20px;
+    }
+    .game-modal-inner h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin: 0 0 8px 0;
+    }
+    .game-modal-inner p {
+      font-size: 13px;
+      color: var(--label);
+      margin: 0 0 32px 0;
+    }
+    .win-icon { color: var(--phosphor); filter: drop-shadow(0 0 20px rgba(255,170,51,0.5)); }
+    .win-title { color: var(--phosphor); text-shadow: 0 0 20px rgba(255,170,51,0.3); }
+    .lose-icon { color: var(--hit); filter: drop-shadow(0 0 20px rgba(232,64,64,0.5)); }
+    .lose-title { color: var(--hit); text-shadow: 0 0 20px rgba(232,64,64,0.3); }
+
+    @keyframes modal-in {
+      from { opacity: 0; transform: scale(0.92); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    .game-modal:not(.hidden) .game-modal-inner {
+      animation: modal-in 0.3s ease-out;
+    }
+
+    ::selection {
+      background: rgba(255,170,51,0.25);
+      color: #E8E4D8;
+    }</style><script defer="defer" src="main.js"></script></head><body><div class="crt-vignette"></div><header><div class="brand"><span class="material-symbols-outlined">radar</span><h1>Battleship</h1></div><span id="status" class="status-badge">INITIALIZING</span></header><main><div id="app"><div class="phase-header"><h2>SELECT MISSION</h2><div class="status-bar"><span class="label">STATUS:</span> <span class="value" id="statusText">AWAITING ORDERS <span class="terminal-cursor"></span></span></div></div><div id="boards"></div></div></main><div id="passOverlay" class="hidden"><span class="material-symbols-outlined overlay-icon">swap_horiz</span><h2 id="passTitle">PASS DEVICE</h2><p id="passDesc">Hand the device to the next commander</p><button id="passReadyBtn">I'M READY</button></div><div id="winModal" class="game-modal hidden"><div class="game-modal-inner"><span class="material-symbols-outlined modal-icon win-icon">emoji_events</span><h2 class="win-title">MISSION COMPLETE</h2><p>All enemy vessels destroyed. The sea is ours.</p><button class="btn btn-primary" id="winAgainBtn">DEPLOY AGAIN</button></div></div><div id="loseModal" class="game-modal hidden"><div class="game-modal-inner"><span class="material-symbols-outlined modal-icon lose-icon">skull</span><h2 class="lose-title">FLEET LOST</h2><p>Your ships have been sunk. The enemy controls these waters.</p><button class="btn btn-primary" id="loseAgainBtn">RETRY MISSION</button></div></div></body></html>
