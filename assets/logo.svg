@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <defs>
+    <radialGradient id="radar" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9100" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#FF9100" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="480" height="160" fill="#0A1118" rx="8"/>
+  <rect width="480" height="160" fill="none" stroke="#FF9100" stroke-opacity="0.3" stroke-width="1" rx="8"/>
+
+  <path d="M0 0h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 20h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 40h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 60h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 80h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 100h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 120h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+  <path d="M0 140h480v1H0z" fill="rgba(255,145,0,0.05)"/>
+
+  <circle cx="75" cy="80" r="45" fill="url(#radar)"/>
+  <circle cx="75" cy="80" r="45" fill="none" stroke="#FF9100" stroke-opacity="0.3" stroke-width="1"/>
+  <circle cx="75" cy="80" r="30" fill="none" stroke="#FF9100" stroke-opacity="0.2" stroke-width="1"/>
+  <circle cx="75" cy="80" r="15" fill="none" stroke="#FF9100" stroke-opacity="0.4" stroke-width="1"/>
+
+  <line x1="75" y1="35" x2="75" y2="125" stroke="#FF9100" stroke-opacity="0.15" stroke-width="0.5"/>
+  <line x1="30" y1="80" x2="120" y2="80" stroke="#FF9100" stroke-opacity="0.15" stroke-width="0.5"/>
+  <line x1="40" y1="45" x2="110" y2="115" stroke="#FF9100" stroke-opacity="0.1" stroke-width="0.5"/>
+  <line x1="40" y1="115" x2="110" y2="45" stroke="#FF9100" stroke-opacity="0.1" stroke-width="0.5"/>
+
+  <polygon points="75,80 125,70 125,90" fill="#FF9100" fill-opacity="0.15"/>
+
+  <circle cx="65" cy="70" r="4" fill="#FF9100" filter="url(#glow)"/>
+  <circle cx="65" cy="80" r="4" fill="#FF9100" filter="url(#glow)"/>
+  <circle cx="65" cy="90" r="4" fill="#FF9100" filter="url(#glow)"/>
+  <circle cx="65" cy="100" r="4" fill="#FF9100" filter="url(#glow)"/>
+  
+  <circle cx="85" cy="70" r="4" fill="#ff3366" filter="url(#glow)"/>
+
+  <circle cx="85" cy="90" r="3" fill="#4a5568"/>
+
+  <text x="150" y="75" font-family="Orbitron, sans-serif" font-size="34" font-weight="700" letter-spacing="0.15em" fill="#FF9100" filter="url(#glow)">BATTLESHIP</text>
+
+  <line x1="150" y1="85" x2="440" y2="85" stroke="#FF9100" stroke-opacity="0.2" stroke-width="1"/>
+
+  <text x="150" y="100" font-family="'JetBrains Mono', monospace" font-size="12" fill="#8680a8">Classic Battleship for The Odin Project</text>  
+</svg>
